@@ -1,0 +1,294 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Random Quote Machine</title>
+
+  <!-- React 17 -->
+  <script src="https://unpkg.com/react@17/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@17/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <!-- FreeCodeCamp Test Suite -->
+  <script src="https://cdn.freecodecamp.org/testable-projects-fcc/v1/bundle.js"></script>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: linear-gradient(135deg, #141e30, #243b55);
+      transition: background 0.5s ease;
+    }
+
+    #quote-box {
+      width: 100%;
+      max-width: 650px;
+      padding: 50px 45px;
+      background: #fff;
+      border-radius: 22px;
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.3);
+      text-align: center;
+    }
+
+    .quote-icon {
+      font-size: 48px;
+      color: #6478e8;
+      margin-bottom: 20px;
+    }
+
+    #text {
+      font-size: 1.7rem;
+      line-height: 1.6;
+      font-weight: 600;
+      color: #243047;
+      margin-bottom: 25px;
+    }
+
+    #author {
+      font-size: 1.05rem;
+      color: #6478e8;
+      font-weight: 600;
+      margin-bottom: 35px;
+    }
+
+    .actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+    }
+
+    #new-quote {
+      border: none;
+      border-radius: 10px;
+      padding: 14px 24px;
+      background: #6478e8;
+      color: white;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.25s;
+    }
+
+    #new-quote:hover {
+      background: #4c60d0;
+      transform: translateY(-2px);
+    }
+
+    #tweet-quote {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 48px;
+      height: 48px;
+      border-radius: 10px;
+      background: #1da1f2;
+      color: white;
+      text-decoration: none;
+      font-size: 22px;
+      transition: 0.25s;
+    }
+
+    #tweet-quote:hover {
+      background: #0d8bd9;
+      transform: translateY(-2px);
+    }
+
+    .footer {
+      margin-top: 30px;
+      font-size: 12px;
+      color: #9299a8;
+    }
+
+    @media (max-width: 500px) {
+      #quote-box {
+        padding: 35px 25px;
+      }
+
+      #text {
+        font-size: 1.35rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="root"></div>
+
+  <script type="text/babel">
+
+    const quotes = [
+      {
+        text: "The only way to do great work is to love what you do.",
+        author: "Steve Jobs"
+      },
+      {
+        text: "It always seems impossible until it's done.",
+        author: "Nelson Mandela"
+      },
+      {
+        text: "Believe you can and you're halfway there.",
+        author: "Theodore Roosevelt"
+      },
+      {
+        text: "Success is not final, failure is not fatal.",
+        author: "Winston Churchill"
+      },
+      {
+        text: "The future depends on what you do today.",
+        author: "Mahatma Gandhi"
+      },
+      {
+        text: "Stay hungry, stay foolish.",
+        author: "Steve Jobs"
+      },
+      {
+        text: "Great things are done by a series of small things brought together.",
+        author: "Vincent van Gogh"
+      },
+      {
+        text: "Dream big and dare to fail.",
+        author: "Norman Vaughan"
+      },
+      {
+        text: "What we think, we become.",
+        author: "Buddha"
+      },
+      {
+        text: "Do what you can, with what you have, where you are.",
+        author: "Theodore Roosevelt"
+      }
+    ];
+
+    const colors = [
+      "#141e30",
+      "#283c86",
+      "#42275a",
+      "#134e5e",
+      "#373b44",
+      "#4b6cb7",
+      "#232526",
+      "#614385",
+      "#1d4350",
+      "#3a6073"
+    ];
+
+    function App() {
+
+      const [quote, setQuote] = React.useState(
+        () => quotes[Math.floor(Math.random() * quotes.length)]
+      );
+
+      const [color, setColor] = React.useState(
+        () => colors[Math.floor(Math.random() * colors.length)]
+      );
+
+      function getNewQuote() {
+        let nextQuote;
+
+        do {
+          nextQuote = quotes[
+            Math.floor(Math.random() * quotes.length)
+          ];
+        } while (nextQuote.text === quote.text);
+
+        setQuote(nextQuote);
+
+        let nextColor;
+
+        do {
+          nextColor = colors[
+            Math.floor(Math.random() * colors.length)
+          ];
+        } while (nextColor === color);
+
+        setColor(nextColor);
+      }
+
+      const tweetUrl =
+        "https://twitter.com/intent/tweet?text=" +
+        encodeURIComponent(
+          `"${quote.text}" — ${quote.author}`
+        );
+
+      return (
+        <div
+          id="quote-box"
+          style={{
+            borderTop: `6px solid ${color}`
+          }}
+        >
+
+          <div
+            className="quote-icon"
+            style={{ color: color }}
+          >
+            ❝
+          </div>
+
+          <div
+            id="text"
+            style={{ color: color }}
+          >
+            {quote.text}
+          </div>
+
+          <div
+            id="author"
+            style={{ color: color }}
+          >
+            — {quote.author}
+          </div>
+
+          <div className="actions">
+
+            <a
+              id="tweet-quote"
+              href={tweetUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Tweet this quote"
+            >
+              𝕏
+            </a>
+
+            <button
+              id="new-quote"
+              onClick={getNewQuote}
+              style={{ backgroundColor: color }}
+            >
+              New Quote →
+            </button>
+
+          </div>
+
+          <div className="footer">
+            A little inspiration goes a long way.
+          </div>
+
+        </div>
+      );
+    }
+
+    ReactDOM.render(
+      <App />,
+      document.getElementById("root")
+    );
+
+  </script>
+
+</body>
+</html>
